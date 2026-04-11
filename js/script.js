@@ -1,95 +1,79 @@
-$(document).ready(function() {
-    // 1. Tooltips & Popovers Initialization (Bootstrap logic inside jQuery ready)
-    const tooltipTriggerList = document.querySelectorAll('.tooltip-trigger')
-    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+$(document).ready(function () {
 
-    const popoverTriggerList = document.querySelectorAll('.popover-trigger')
-    const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl))
+  /* ── 1. Initialize Tooltips ── */
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+  });
 
-    // 2. jQuery Form Validation & Submission Mock
-    $('#contactForm').on('submit', function(e) {
-        if (!this.checkValidity()) {
-            e.preventDefault();
-            e.stopPropagation();
-        } else {
-            e.preventDefault(); // prevent reload for demo
-            
-            // Transform button state
-            let $btn = $(this).find('button[type="submit"]');
-            let originalText = $btn.html();
-            $btn.html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Sending...').prop('disabled', true);
+  /* ── 2. Initialize Popovers ── */
+  var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+  var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+    return new bootstrap.Popover(popoverTriggerEl)
+  });
 
-            // Mock async request
-            setTimeout(() => {
-                $(this).slideUp(500, function() {
-                    $(this).parent().append(`
-                        <div class="alert alert-success mt-3 text-center border-0 shadow-sm p-5 rounded-4" style="display:none;" id="successAlert">
-                            <i class="bi bi-check-circle-fill text-success fs-1 d-block mb-3"></i>
-                            <h4 class="fw-bold">Message Sent!</h4>
-                            <p class="mb-0 text-muted">Thanks for reaching out. I'll get back to you shortly.</p>
-                            <button class="btn btn-outline-success mt-4 rounded-pill" onclick="location.reload()">Send Another</button>
-                        </div>
-                    `);
-                    $('#successAlert').fadeIn(400);
-                });
-            }, 1500);
-        }
-        $(this).addClass('was-validated');
+  /* ── 3. Navbar active link on scroll (ScrollSpy fallback/enhance) ── */
+  $(window).on("scroll", function () {
+    var scrollPos = $(this).scrollTop() + 80;
+
+    $("section[id]").each(function () {
+      var top = $(this).offset().top;
+      var bottom = top + $(this).outerHeight();
+      var id = $(this).attr("id");
+
+      if (scrollPos >= top && scrollPos < bottom) {
+        $(".nav-link").removeClass("active");
+        $('.nav-link[href="#' + id + '"]').addClass("active");
+      }
     });
+  });
 
-    // 3. jQuery Hover Event
-    $('.project-card').hover(
-        function() {
-            $(this).find('.card-img-top').css('opacity', '0.85');
-            $(this).find('.project-view-btn').removeClass('btn-light text-primary').addClass('btn-primary text-white');
-        }, 
-        function() {
-            $(this).find('.card-img-top').css('opacity', '1');
-            $(this).find('.project-view-btn').removeClass('btn-primary text-white').addClass('btn-light text-primary');
-        }
-    );
+  /* ── 4. Close navbar on click (mobile) ── */
+  $(".nav-link").on("click", function () {
+    $("#menu").collapse("hide");
+  });
 
-    // 4. jQuery Show/Hide Toggle
-    $('.toggle-bio-btn').click(function() {
-        $('#full-bio').slideToggle(300);
-        if ($(this).text() === 'Read Full Bio') {
-            $(this).html('Hide Bio').removeClass('btn-outline-primary').addClass('btn-primary');
-        } else {
-            $(this).html('Read Full Bio').removeClass('btn-primary').addClass('btn-outline-primary');
-        }
+  /* ── 5. Show/Hide Elements Event (jQuery) ── */
+  $("#showMoreBtn").on("click", function() {
+    $("#moreInfoText").slideToggle("fast", function() {
+      // Change button text based on visibility
+      if ($("#moreInfoText").is(":visible")) {
+        $("#showMoreBtn").text("Read Less");
+      } else {
+        $("#showMoreBtn").text("Read More");
+      }
     });
+  });
 
-    // 5. Trigger Modal Dynamically with jQuery
-    $('.project-view-btn').on('click', function(e) {
-        e.preventDefault();
-        
-        let projectName = $(this).data('project');
-        let projectImage = $(this).data('image');
+  /* ── 6. Contact Form Validation & Dynamic Modal ── */
+  $("#contactForm").on("submit", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
 
-        $('#modalProjectTitle').text(projectName);
-        $('#modalProjectImage').attr('src', projectImage);
+    if (this.checkValidity()) {
+      // Trigger modal dynamically on success
+      var successModal = new bootstrap.Modal(document.getElementById('successModal'));
+      successModal.show();
+      
+      this.reset();
+      $(this).removeClass("was-validated");
+    } else {
+      $(this).addClass("was-validated");
+    }
+  });
 
-        // Dynamically trigger Bootstrap modal using JS
-        var myModal = new bootstrap.Modal(document.getElementById('projectModal'));
-        myModal.show();
-    });
+  /* ── 7. Smooth Scroll ── */
+  $('a[href^="#"]').not('[data-bs-toggle="collapse"]').not('[data-bs-toggle="tab"]').on("click", function (e) {
+    var href = this.getAttribute("href");
+    if(href === "#") return;
+    
+    var target = $(href);
+    if (target.length) {
+      e.preventDefault();
+      $("html, body").animate({
+        scrollTop: target.offset().top - 70
+      }, 500);
+    }
+  });
 
-    // Handle extra interactive button hover
-    $('.interact-btn').hover(
-        function() {
-            $(this).addClass('btn-primary text-white').removeClass('btn-outline-primary');
-        },
-        function() {
-            $(this).removeClass('btn-primary text-white').addClass('btn-outline-primary');
-        }
-    );
-
-    // Navbar background transition on scroll
-    $(window).scroll(function() {
-        if ($(window).scrollTop() > 50) {
-            $('.navbar').addClass('shadow').css('background-color', 'rgba(15, 23, 42, 1) !important');
-        } else {
-            $('.navbar').removeClass('shadow');
-        }
-    });
 });

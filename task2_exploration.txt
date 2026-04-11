@@ -1,0 +1,53 @@
+# Task 2: Website Exploration (Bootstrap Analysis)
+
+Here is an analysis of 5 websites demonstrating various Bootstrap features, components, and responsive grid layouts.
+
+## 1. GetBootstrap.com (Official Docs)
+- **URL**: https://getbootstrap.com/
+- **Features Observed**: Extensive use of the responsive grid, sticky top navbar, right-aligned offcanvas navigation for mobile.
+- **Components Used**: Navbar, Cards, Buttons, List Groups, Alerts, Code blocks.
+- **Class Names Observed**: 
+  - `container-xxl` (for layout bounds)
+  - `navbar`, `navbar-expand-lg` (navigation)
+  - `d-none d-md-block` (responsive visibility)
+  - `row`, `col-md-6`, `col-lg-4` (grid system)
+
+## 2. StartBootstrap.com (Themes)
+- **URL**: https://startbootstrap.com/
+- **Features Observed**: Beautifully spaced grid systems for showcasing themes, utilizing full-width hero sections.
+- **Components Used**: Hero unit (Jumbotron equivalent), Cards (for themes), Badges (Pro indicators), Modals (for image previews).
+- **Class Names Observed**: 
+  - `container`, `container-fluid`
+  - `py-5`, `mb-4`, `mt-auto` (spacing utilities)
+  - `card`, `card-body`, `card-img-top` (theming presentation)
+  - `btn`, `btn-primary`, `btn-lg`
+
+## 3. FontAwesome (Icon Library)
+- **URL**: https://fontawesome.com/
+- **Features Observed**: Complex nested grid layouts for searching and filtering icons, custom styled form inputs integrated with Bootstrap utilities.
+- **Components Used**: Search Input Groups, Badges, Tabs (for different icon styles), Modals.
+- **Class Names Observed**: 
+  - `input-group`, `form-control` (search bar)
+  - `row g-3` (gutters)
+  - `d-flex`, `justify-content-between`, `align-items-center` (flexbox utilities)
+  - `text-center`, `text-muted` (typography)
+
+## 4. Netflix (Landing Page approach, modeled conceptually)
+- **URL**: https://www.netflix.com/
+- **Features Observed**: (Note: Netflix uses custom CSS, but if analyzed conceptually through a Bootstrap lens) large responsive background images, centered forms, accordion FAQs.
+- **Components Used**: Accordions (for FAQ), Input Groups (email signup), Buttons.
+- **Class Names Observed (Conceptual equivalents/Inspect approximations)**: 
+  - `accordion`, `accordion-item`, `accordion-collapse`
+  - `position-absolute`, `position-relative`
+  - `w-100`, `h-100` (sizing utilities)
+  - `btn-danger` (primary brand color buttons)
+
+## 5. Spotify (Web Player interface)
+- **URL**: https://open.spotify.com/
+- **Features Observed**: Responsive sidebar navigation that collapses on small screens, grid layout for albums/playlists, sticky bottom playback bar.
+- **Components Used**: Cards (album art + text), Progress horizontal bars (song time), Dropdowns (user menu), Modals.
+- **Class Names Observed (Conceptual equivalents/Inspect approximations)**: 
+  - `fixed-bottom` (player bar)
+  - `d-none d-lg-flex` (sidebar hiding on mobile)
+  - `rounded-circle`, `img-fluid` (artist profile pictures)
+  - `progress`, `progress-bar` (track progress)
